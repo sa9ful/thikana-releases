@@ -2,7 +2,7 @@ name: Publish APK
 on:
   push:
     branches: [main]
-    paths: [thikana.apk, VERSION, NOTES.md]
+    paths: [thikana.apk, ThikanaSetup.exe, VERSION, NOTES.md]
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,8 +16,8 @@ jobs:
         run: |
           V="v$(tr -d ' \n' < VERSION)"
           if gh release view "$V" >/dev/null 2>&1; then
-            gh release upload "$V" thikana.apk --clobber
+            gh release upload "$V" thikana.apk ThikanaSetup.exe --clobber
             gh release edit "$V" --notes-file NOTES.md --latest
           else
-            gh release create "$V" thikana.apk --title "ঠিকানা প্রোপার্টিস $V" --notes-file NOTES.md --latest
+            gh release create "$V" thikana.apk ThikanaSetup.exe --title "ঠিকানা প্রোপার্টিস $V" --notes-file NOTES.md --latest
           fi

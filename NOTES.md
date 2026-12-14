@@ -5,3 +5,5 @@
 
 আগের সব ফিচার (নতুন লগইন, অনুমোদন, প্রোফাইল, পদ ও অনুমতি, আপডেট বাটন) আছে।
 ইনস্টল: thikana.apk নামিয়ে খুলুন।
+
+Windows: ThikanaSetup.exe নামিয়ে চালান। "Windows protected your PC" দেখালে "More info" → "Run anyway" চাপুন।
